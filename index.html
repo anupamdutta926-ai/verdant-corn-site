@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDANT — Corn. Revolutionized.</title>
+  <meta name="description" content="An interactive scroll-driven 3D storytelling experience exploring modern corn seed science, genetics, breeding, and field testing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global Ambient Bioluminescent Particles -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Desktop Custom Cursor Halo -->
+  <div class="cursor-halo" id="cursor-halo" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Top Persistent Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+      <a href="#scene-hero" class="brand-mark" data-jump="0" aria-label="Verdant Home">
+        <svg class="brand-icon" viewBox="0 0 32 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 1.5L30.5 26.5H1.5L16 1.5Z" stroke="currentColor" stroke-width="2" />
+          <path d="M16 8.5L23.5 22.5H8.5L16 8.5Z" fill="currentColor" fill-opacity="0.92" />
+          <path d="M16 13.5V22.5" stroke="#04120c" stroke-width="1.6" />
+        </svg>
+        <span class="brand-word">VERDANT</span>
+      </a>
+    </div>
+
+    <div class="header-center" aria-hidden="true">
+      <span class="chapter-pill" id="header-chapter">01 — OVERVIEW</span>
+    </div>
+
+    <div class="header-right">
+      <button class="header-action" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion">
+        <span class="status-dot"></span>
+        <span class="header-action-label">LIVE 3D</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Edge Scroll Progress Ring -->
+  <aside class="scroll-rail" aria-label="Scroll progress">
+    <span class="scroll-rail-label" id="scroll-rail-label">SCROLL</span>
+    <button class="scroll-ring-btn" id="scroll-next-btn" type="button" aria-label="Scroll to next section">
+      <svg class="scroll-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="scroll-ring-track" cx="24" cy="24" r="20" />
+        <circle class="scroll-ring-progress" id="scroll-ring-progress" cx="24" cy="24" r="20" />
+      </svg>
+      <svg class="scroll-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 6.5L8 10.5L12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <span class="scroll-index" id="scroll-index">01/07</span>
+  </aside>
+
+  <!-- Subtle Chapter Dots (Left Bottom) -->
+  <nav class="chapter-dots" aria-label="Story chapters">
+    <button type="button" class="chapter-dot is-active" data-jump="0" aria-label="Go to Overview"></button>
+    <button type="button" class="chapter-dot" data-jump="1" aria-label="Go to Foundation"></button>
+    <button type="button" class="chapter-dot" data-jump="2" aria-label="Go to Trait Network"></button>
+    <button type="button" class="chapter-dot" data-jump="3" aria-label="Go to Breeding"></button>
+    <button type="button" class="chapter-dot" data-jump="4" aria-label="Go to Field Testing"></button>
+    <button type="button" class="chapter-dot" data-jump="5" aria-label="Go to Aerial Plots"></button>
+    <button type="button" class="chapter-dot" data-jump="6" aria-label="Go to Connect"></button>
+  </nav>
+
+  <!-- Full-Screen Navigation Drawer -->
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-backdrop"></div>
+    <div class="nav-drawer-content">
+      <div class="nav-drawer-top">
+        <span class="mono-label">NAVIGATION // CHAPTER INDEX</span>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation menu">CLOSE ×</button>
+      </div>
+      <ol class="nav-drawer-list">
+        <li><button type="button" data-jump="0"><span class="nav-num">01</span><span class="nav-title" data-text="CORN. REVOLUTIONIZED.">CORN. REVOLUTIONIZED.</span></button></li>
+        <li><button type="button" data-jump="1"><span class="nav-num">02</span><span class="nav-title" data-text="A SOLID FOUNDATION">A SOLID FOUNDATION</span></button></li>
+        <li><button type="button" data-jump="2"><span class="nav-num">03</span><span class="nav-title" data-text="GENETIC NETWORK">GENETIC NETWORK</span></button></li>
+        <li><button type="button" data-jump="3"><span class="nav-num">04</span><span class="nav-title" data-text="BREEDING PRECISION">BREEDING PRECISION</span></button></li>
+        <li><button type="button" data-jump="4"><span class="nav-num">05</span><span class="nav-title" data-text="TAKEN TO THE FIELD">TAKEN TO THE FIELD</span></button></li>
+        <li><button type="button" data-jump="5"><span class="nav-num">06</span><span class="nav-title" data-text="TESTING &amp; DATA">TESTING &amp; DATA</span></button></li>
+        <li><button type="button" data-jump="6"><span class="nav-num">07</span><span class="nav-title" data-text="GET INVOLVED">GET INVOLVED</span></button></li>
+      </ol>
+      <div class="nav-drawer-foot">
+        <span class="mono-label">SEED SCIENCE LABS // 2026</span>
+        <span class="mono-label">USE ↑ / ↓ OR SCROLL TO EXPLORE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Continuous Scroll Narrative -->
+  <main id="story-main">
+    <!-- SCENE 01: HERO -->
+    <section class="scene scene-hero is-active" id="scene-hero" data-index="0" data-label="01 — OVERVIEW">
+      <div class="scene-bg parallax-layer" data-speed="0.14">
+        <canvas id="hero-canvas" class="full-canvas" aria-label="Sculpted golden corn cob emerging from emerald husks"></canvas>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="scene-inner hero-inner">
+        <p class="eyebrow fade-up">NEXT-GENERATION SEED SCIENCE</p>
+        <h1 class="kinetic-title hero-title" data-kinetic="CORN. REVOLUTIONIZED.">
+          <span class="k-stroke" aria-hidden="true">CORN. REVOLUTIONIZED.</span>
+          <span class="k-solid">CORN. REVOLUTIONIZED.</span>
+        </h1>
+        <p class="hero-sub fade-up">
+          From lab to field, it&rsquo;s corn seed development that will change history.
+        </p>
+      </div>
+
+      <div class="hero-bottom-cue fade-up">
+        <span class="mono-label">SCROLL TO BEGIN JOURNEY</span>
+        <span class="cue-line"></span>
+      </div>
+    </section>
+
+    <!-- SCENE 02: DNA HELIX -->
+    <section class="scene scene-dna" id="scene-dna" data-index="1" data-label="02 — FOUNDATION">
+      <div class="scene-bg">
+        <div class="dna-atmosphere"></div>
+        <canvas id="dna-canvas" class="full-canvas" aria-label="Animated glowing 3D DNA double helix"></canvas>
+        <div class="scene-scrim-left"></div>
+      </div>
+
+      <div class="scene-inner split-layout">
+        <div class="copy-block">
+          <span class="section-tag">02 // GERMPLASM ARCHIVE</span>
+          <h2 class="kinetic-title section-title" data-kinetic="FIRST, A SOLID FOUNDATION.">
+            <span class="k-stroke" aria-hidden="true">FIRST, A SOLID<br />FOUNDATION.</span>
+            <span class="k-solid">FIRST, A SOLID<br />FOUNDATION.</span>
+          </h2>
+          <p class="section-copy">
+            We cultivate one of the world&rsquo;s most comprehensive corn germplasm libraries. And every season, we create more unique genetic lines, each one a deliberate link to the first hybrid development program started a century ago.
+          </p>
+          <div class="inline-meta">
+            <div class="meta-item">
+              <span class="meta-val">100+</span>
+              <span class="meta-key">Years of Research</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-val">4.8M</span>
+              <span class="meta-key">Genetic Markers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-orbit-wrap">
+          <button type="button" class="circle-cta magnetic-btn" data-modal="library">
+            <span class="circle-cta-ring"></span>
+            <span class="circle-cta-text">EXPLORE THE<br />LIBRARY</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03: GENETIC TRAIT NETWORK -->
+    <section class="scene scene-network" id="scene-network" data-index="2" data-label="03 — TRAIT NETWORK">
+      <div class="scene-bg">
+        <div class="network-atmosphere"></div>
+        <div class="watermark-track" aria-hidden="true">
+          <span class="watermark-outline">GENETICS · RESILIENCE · YIELD ·</span>
+        </div>
+        <canvas id="network-canvas" class="full-canvas interactive-canvas" aria-label="Interactive genetic trait network visualization"></canvas>
+        <div class="scene-scrim-left soft"></div>
+      </div>
+
+      <div class="network-tooltip" id="network-tooltip" role="status" aria-live="polite">
+        <span class="tt-code" id="tt-code">TR-01</span>
+        <strong class="tt-name" id="tt-name">DroughtGuard</strong>
+        <span class="tt-desc" id="tt-desc">Sustains kernel fill under water deficit.</span>
+        <div class="tt-bar"><span id="tt-fill"></span></div>
+      </div>
+
+      <div class="scene-inner split-layout">
+        <div class="copy-block">
+          <span class="section-tag">03 // INTERACTIVE TRAIT MAP</span>
+          <h2 class="kinetic-title section-title" data-kinetic="TRAITS, CONNECTED.">
+            <span class="k-stroke" aria-hidden="true">TRAITS,<br />CONNECTED.</span>
+            <span class="k-solid">TRAITS,<br />CONNECTED.</span>
+          </h2>
+          <p class="section-copy">
+            Hover across the live molecular network to inspect how disease resistance, root architecture, and nitrogen efficiency combine inside every elite hybrid candidate.
+          </p>
+          <span class="hint-chip">MOVE CURSOR OVER GLOWING NODES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04: SEED & SOIL CUTAWAY -->
+    <section class="scene scene-sprout" id="scene-sprout" data-index="3" data-label="04 — BREEDING">
+      <div class="scene-bg">
+        <div class="sprout-atmosphere"></div>
+        <canvas id="sprout-canvas" class="full-canvas" aria-label="3D cutaway of a germinating golden corn seed sprouting roots in soil"></canvas>
+        <div class="scene-scrim-left teal"></div>
+      </div>
+
+      <div class="scene-inner split-layout">
+        <div class="copy-block">
+          <span class="section-tag">04 // PRECISION BREEDING</span>
+          <h2 class="kinetic-title section-title" data-kinetic="OUR BREEDERS DIAL IT IN FURTHER.">
+            <span class="k-stroke" aria-hidden="true">OUR BREEDERS<br />DIAL IT IN<br />FURTHER.</span>
+            <span class="k-solid">OUR BREEDERS<br />DIAL IT IN<br />FURTHER.</span>
+          </h2>
+          <p class="section-copy">
+            Advanced breeding technologies have accelerated genetic gain by over 35% in the past decade. Each generation gives breeders a sharper lens into line performance, narrowing millions of possibilities down to the strongest performers faster than ever.
+          </p>
+          <div class="inline-meta compact">
+            <div class="meta-item">
+              <span class="meta-val accent-cyan">+35%</span>
+              <span class="meta-key">Breeding Velocity</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-val accent-gold">14.2K</span>
+              <span class="meta-key">Lines Screened</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-val accent-lime">3.4×</span>
+              <span class="meta-key">Trait Precision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05: WE TAKE IT TO THE FIELD -->
+    <section class="scene scene-field" id="scene-field" data-index="4" data-label="05 — FIELD TRIALS">
+      <div class="scene-bg">
+        <canvas id="field-canvas" class="full-canvas" aria-label="Macro view of a swaying young green corn plant in sunlit bokeh"></canvas>
+        <div class="scene-scrim-left warm"></div>
+      </div>
+
+      <div class="edge-tech-label" aria-hidden="true">
+        <span class="edge-line"></span>
+        <span>SOIL, SAMPLE TESTING</span>
+      </div>
+
+      <div class="scene-inner split-layout">
+        <div class="copy-block">
+          <span class="section-tag">05 // REAL-WORLD STRESS</span>
+          <h2 class="kinetic-title section-title" data-kinetic="WE TAKE IT TO THE FIELD.">
+            <span class="k-stroke" aria-hidden="true">WE TAKE IT TO<br />THE FIELD.</span>
+            <span class="k-solid">WE TAKE IT TO<br />THE FIELD.</span>
+          </h2>
+          <p class="section-copy">
+            Now the testing gets intensely real. Inside dedicated research plots, corn faces extreme heat, wind, moisture swings, and rigorous soil diagnostics. Live data gives researchers crystal-clear visibility into how every plant responds.
+          </p>
+
+          <button type="button" class="circle-cta small magnetic-btn" data-modal="stats">
+            <span class="circle-cta-ring"></span>
+            <span class="circle-cta-text">EXPERIENCE<br />THE STATS</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06: AERIAL TEST PLOT MOSAIC -->
+    <section class="scene scene-grid" id="scene-grid" data-index="5" data-label="06 — AERIAL PLOTS">
+      <div class="scene-bg">
+        <canvas id="grid-canvas" class="full-canvas" aria-label="Top-down aerial mosaic of experimental agricultural crop test plots"></canvas>
+        <canvas id="matrix-canvas" class="full-canvas" aria-hidden="true"></canvas>
+        <div class="plot-hover-layer" id="plot-hover-layer" aria-hidden="true"></div>
+        <div class="grid-scrim"></div>
+      </div>
+
+      <div class="plot-tooltip" id="plot-tooltip" aria-hidden="true">
+        <span class="tt-code" id="pt-id">PLOT A-412</span>
+        <div class="pt-row"><span>EST. YIELD</span><strong id="pt-yield">248 bu/ac</strong></div>
+        <div class="pt-row"><span>MOISTURE</span><strong id="pt-moist">18.4%</strong></div>
+        <div class="pt-row"><span>GDU INDEX</span><strong id="pt-gdu">2,680</strong></div>
+      </div>
+
+      <div class="scene-inner split-layout">
+        <div class="copy-block glass-soft">
+          <span class="section-tag">06 // MULTI-ENVIRONMENT MATRIX</span>
+          <h2 class="kinetic-title section-title" data-kinetic="TESTING, TESTING AND MORE TESTING.">
+            <span class="k-stroke" aria-hidden="true">TESTING,<br />TESTING AND<br />MORE TESTING.</span>
+            <span class="k-solid">TESTING,<br />TESTING AND<br />MORE TESTING.</span>
+          </h2>
+          <p class="section-copy">
+            A single year of corn research spans thousands of replicated trial locations. We measure yield stability across soils, variable planter speeds, competitive pressures, and changing weather patterns—so only the top performers earn a grower&rsquo;s field.
+          </p>
+          <span class="hint-chip">HOVER ACROSS THE FIELD MATRIX FOR PLOT TELEMETRY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 07: CLOSING CTA -->
+    <section class="scene scene-closing" id="scene-closing" data-index="6" data-label="07 — CONNECT">
+      <div class="scene-bg">
+        <canvas id="closing-canvas" class="full-canvas" aria-label="Glowing backlit golden corn kernel descending over deep emerald green"></canvas>
+        <div class="closing-vignette"></div>
+      </div>
+
+      <div class="scene-inner closing-inner">
+        <p class="eyebrow closing-eyebrow">CONTINUE THE REVOLUTION</p>
+        <ul class="closing-links">
+          <li>
+            <button type="button" class="outline-link" data-modal="news" data-text="SIGN UP FOR NEWS">
+              SIGN UP FOR NEWS
+            </button>
+          </li>
+          <li>
+            <button type="button" class="outline-link" data-modal="contact" data-text="CONTACT A TERRITORY MANAGER">
+              CONTACT A TERRITORY MANAGER
+            </button>
+          </li>
+          <li>
+            <button type="button" class="outline-link" data-modal="legal" data-text="LEGAL AND TRADEMARK">
+              LEGAL AND TRADEMARK
+            </button>
+          </li>
+          <li>
+            <button type="button" class="outline-link" data-modal="podcast" data-text="VISIT CORN REVOLUTION PODCAST">
+              VISIT CORN REVOLUTION PODCAST
+            </button>
+          </li>
+        </ul>
+
+        <footer class="closing-footer">
+          <span>&copy; 2026 VERDANT SEED SCIENCE. ALL RIGHTS RESERVED.</span>
+          <button type="button" class="back-top-btn" data-jump="0">BACK TO TOP ↑</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Modal Overlay -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
